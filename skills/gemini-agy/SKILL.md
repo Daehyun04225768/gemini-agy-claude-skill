@@ -7,6 +7,13 @@ description: Claude가 Bash로 agy(Antigravity CLI)를 직접 호출해 Gemini�
 
 MCP 서버 없이 **래퍼 스크립트 한 개**로 동작한다. 로그인 정보는 `agy`가 `~/.gemini/`에 보관하므로 **API 키가 필요 없다**.
 
+## 사전 조건 (필수)
+`agy`가 **설치되고 로그인**되어 있어야 한다. 이 스킬·커맨드는 Gemini 자체가 아니라 PC에 설치된 `agy`를 호출하는 연결부이고, API 키를 쓰지 않으므로 **구글 계정 로그인이 곧 인증·쿼터**이기 때문이다. 로그인은 PC마다 따로 해야 한다.
+```bash
+curl -fsSL https://antigravity.google/cli/install.sh | bash   # 설치
+agy                                                            # 최초 1회 로그인 (사용자가 브라우저에서 직접)
+```
+
 ## 구성
 | 항목 | 위치 |
 |---|---|
