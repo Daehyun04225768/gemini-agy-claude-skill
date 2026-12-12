@@ -1,0 +1,75 @@
+# Gemini × Claude Code — agy CLI 위임 스킬 (API 키·MCP 없이)
+
+Claude Code가 **Antigravity CLI(`agy`)** 를 Bash로 직접 호출해 Gemini에게 일을 위임하는 스킬과 슬래시 커맨드 모음입니다. **API 키가 필요 없고**, 로그인된 개인 **Google AI Pro/Ultra 구독 쿼터**를 사용하며, 스크립트·크론으로 자동화할 수 있습니다.
+
+> English: Claude Code skills + slash commands (`/gemini`, `/gemini-review`) that delegate tasks to Gemini through the Antigravity CLI (`agy`) — no API key, no MCP server, uses your personal Google AI Pro/Ultra subscription quota. Includes a privacy blocklist and automation examples.
+
+## 왜 이 방식인가
+- 2026-06-18부터 Google AI Free/Pro/Ultra 개인 계정의 Gemini CLI가 종료되고 Antigravity CLI(`agy`)로 대체되었습니다.
+- MCP 서버·API 키 결제 없이 구독 로그인만으로 동작합니다.
+- 래퍼 스크립트 한 개라서 구조가 단순하고 점검하기 쉽습니다.
+
+## 설치
+요구 사항: macOS/Linux, [Claude Code](https://claude.com/claude-code), `agy`(로그인 완료)
+
+```bash
+curl -fsSL https://antigravity.google/cli/install.sh | bash   # agy 설치
+agy                                                            # 최초 1회 브라우저 로그인 (AI Pro 계정)
+
+git clone https://github.com/Daehyun04225768/gemini-agy-claude-skill.git
+cd gemini-agy-claude-skill && ./scripts/install.sh
+```
+Claude Code를 새로 시작하면 커맨드가 보입니다.
+
+## 사용
+```
+/gemini 인스타그램 릴스 광고 훅 문구 아이디어 10개
+/gemini-review diff
+/gemini-review src/app.py 보안 위주로
+```
+"Gemini에게 물어봐", "제미나이 두 번째 의견 받아줘"처럼 말해도 스킬이 자동으로 위임합니다.
+
+터미널 직접 호출:
+```bash
+~/.claude/skills/gemini-agy/scripts/ask.sh "질문"
+cat 초안.md | ~/.claude/skills/gemini-agy/scripts/ask.sh -s "맞춤법 점검"
+~/.claude/skills/gemini-agy/scripts/ask.sh -d ./public-docs -o 결과.md -t 20 "폴더 요약"
+```
+| 옵션 | 의미 |
+|---|---|
+| `-s` | stdin 내용을 프롬프트 뒤에 덧붙임 |
+| `-d 폴더` | 해당 폴더 접근 허용(`--add-dir`), 반복 가능 |
+| `-o 파일` | 결과를 파일로 저장 |
+| `-t 분` | 대기 시간(기본 10) |
+
+## 안전장치
+- **차단 목록** `~/.config/gemini-agy/blocklist`: 경로나 프롬프트에 포함되면 전송을 거부합니다(종료코드 3). 비공개 자료 키워드를 넣어 두세요.
+- 매번 **빈 임시 폴더**에서 실행해 현재 프로젝트를 임의로 읽지 못하게 합니다.
+- `--dangerously-skip-permissions`는 사용하지 않습니다.
+- `agy -p`는 도구 실행이 샌드박스되지 않으므로 파일 수정 작업은 맡기지 마세요.
+- 입력은 Google로 전송됩니다. 기밀·개인정보·미공개 원고는 보내지 마세요.
+
+## 자동화
+```bash
+for f in prompts/*.txt; do
+  ~/.claude/skills/gemini-agy/scripts/ask.sh -o "out/$(basename "$f")" "$(cat "$f")" </dev/null
+done
+```
+크론/launchd에서는 로그인 세션이 있는 사용자 계정으로 실행하세요. 인증이 만료되면 터미널에서 `agy`를 다시 실행합니다.
+
+## 구성
+| 경로 | 내용 |
+|---|---|
+| `skills/gemini-agy/` | 위임 스킬 + `scripts/ask.sh` 래퍼 |
+| `skills/gemini-cli/` | agy/`gemini-mcp-tool`(MCP) 설치·설정 안내 |
+| `commands/` | `/gemini`, `/gemini-review` |
+| `config/blocklist.example` | 차단 목록 예시 |
+
+## 관련
+API 키 방식(MCP): [gemini-mcp-claude-skill](https://github.com/Daehyun04225768/gemini-mcp-claude-skill)
+
+## 면책
+비공식 커뮤니티 프로젝트이며 Google·Anthropic과 무관합니다. 구독 약관과 데이터 사용 정책은 직접 확인하세요.
+
+## 라이선스
+MIT

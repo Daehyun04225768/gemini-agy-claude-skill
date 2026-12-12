@@ -1,0 +1,5 @@
+# 한 줄에 하나. 이 문자열이 경로나 프롬프트에 포함되면 Gemini로 전송하지 않습니다.
+# 예시:
+# private
+# confidential
+# manuscripts
