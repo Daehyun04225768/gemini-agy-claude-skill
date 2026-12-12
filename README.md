@@ -42,6 +42,23 @@ cat 초안.md | ~/.claude/skills/gemini-agy/scripts/ask.sh -s "맞춤법 점검"
 | `-o 파일` | 결과를 파일로 저장 |
 | `-t 분` | 대기 시간(기본 10) |
 
+## 다른 PC에서 안 될 때 (실제 사례)
+**원인은 대부분 `agy`(Antigravity CLI)가 설치·로그인되지 않은 것**입니다. 설치와 로그인만 하면 바로 해결됩니다.
+
+| 증상 | 원인 | 해결 |
+|---|---|---|
+| `agy를 찾을 수 없습니다` (종료코드 127) | `agy` 미설치 | 아래 설치 명령 실행 |
+| 인증 오류, 응답 없음 | `agy` 미로그인 | 터미널에서 `agy` 실행 → 브라우저로 AI Pro 계정 로그인 |
+| 이미지 생성만 `Rate limit reached`(429) 반복 | `agy`가 아니라 **무료 API 키 경로**(MCP 등)로 호출됨. 무료 키는 이미지 모델 한도가 없음 | `agy` 경로로 요청. API 키 MCP가 켜져 있으면 끄기 |
+| Claude Code에서 설치 명령이 `Blocked by auto mode` | 인터넷 스크립트 실행이라 승인이 필요한 것(설치 실패 아님) | 승인 화면에서 허용하거나 **터미널에서 직접 실행** |
+
+```bash
+curl -fsSL https://antigravity.google/cli/install.sh | bash   # 설치 (~/.local/bin/agy)
+agy                                                            # 최초 1회 로그인
+~/.local/bin/agy -p "연결 성공이라고만 답해줘"                  # 확인
+```
+Gemini 데스크톱 앱 설치 여부와는 무관합니다. 필요한 것은 `agy` 설치와 로그인뿐입니다.
+
 ## 안전장치
 - **차단 목록** `~/.config/gemini-agy/blocklist`: 경로나 프롬프트에 포함되면 전송을 거부합니다(종료코드 3). 비공개 자료 키워드를 넣어 두세요.
 - 매번 **빈 임시 폴더**에서 실행해 현재 프로젝트를 임의로 읽지 못하게 합니다.
