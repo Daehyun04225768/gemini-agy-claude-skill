@@ -2,7 +2,9 @@
 
 Claude Code가 **Antigravity CLI(`agy`)** 를 Bash로 직접 호출해 Gemini에게 일을 위임하는 스킬과 슬래시 커맨드 모음입니다. **API 키가 필요 없고**, 로그인된 개인 **Google AI Pro/Ultra 구독 쿼터**를 사용하며, 스크립트·크론으로 자동화할 수 있습니다.
 
-> English: Claude Code skills + slash commands (`/gemini`, `/gemini-review`) that delegate tasks to Gemini through the Antigravity CLI (`agy`) — no API key, no MCP server, uses your personal Google AI Pro/Ultra subscription quota. Includes a privacy blocklist and automation examples.
+[English](README.en.md) | **한국어**
+
+> English summary: Claude Code skills + slash commands (`/gemini`, `/gemini-review`) that delegate tasks to Gemini through the Antigravity CLI (`agy`) — no API key, no MCP server, uses your personal Google AI Pro/Ultra subscription quota. Includes a privacy blocklist and automation examples.
 
 ## 왜 이 방식인가
 - 2026-06-18부터 Google AI Free/Pro/Ultra 개인 계정의 Gemini CLI가 종료되고 Antigravity CLI(`agy`)로 대체되었습니다.
